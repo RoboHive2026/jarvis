@@ -500,6 +500,9 @@ def play(wav: bytes) -> None:
     """Play a WAV through the default output; a later stop() or play() interrupts it."""
     from . import host
 
+    if not wav:
+        return
+
     stop()  # end the clip before this one, so the gate frees within milliseconds
     with _output_lock:
         _cancel.clear()

@@ -41,8 +41,6 @@ _FEEDS: tuple[tuple[str, str, str, str, str, tuple[str, ...], str, int], ...] = 
     ("in-et", "The Economic Times — Top stories", "https://economictimes.indiatimes.com/rssfeedstopstories.cms", "IN", "", ("business", "news"), "en", 30),
     ("in-bs", "Business Standard — Top stories", "https://www.business-standard.com/rss/home_page_top_stories.rss", "IN", "", ("business", "news"), "en", 30),
     ("in-pib", "PIB — Government press releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "IN", "", ("government", "news"), "en", 60),
-    ("in-scroll", "Scroll.in", "https://feeds.feedburner.com/ScrollinArticles.rss", "IN", "", ("news",), "en", 60),
-    ("in-news18", "News18 — India", "https://www.news18.com/rss/india.xml", "IN", "", ("news",), "en", 30),
     ("in-bbc", "BBC — India", "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml", "IN", "", ("news",), "en", 30),
     # ---- India: Hindi ---------------------------------------------------------------------------------------
     ("in-bbc-hindi", "BBC Hindi", "https://feeds.bbci.co.uk/hindi/rss.xml", "IN", "", ("news",), "hi", 30),
@@ -168,7 +166,6 @@ _FEEDS: tuple[tuple[str, str, str, str, str, tuple[str, ...], str, int], ...] = 
     ("za-tsa", "The South African", "https://www.thesouthafrican.com/feed/", "ZA", "", ("news",), "en", 45),
     ("za-dm", "Daily Maverick", "https://www.dailymaverick.co.za/dmrss/", "ZA", "", ("news",), "en", 45),
     # ---- India — more topics --------------------------------------------------------------------------------------
-    ("in-livemint", "Livemint — Latest", "https://www.livemint.com/rss/news", "IN", "", ("news", "business"), "en", 30),
     ("in-businessline", "The Hindu BusinessLine", "https://www.thehindubusinessline.com/news/feeder/default.rss", "IN", "", ("business", "markets"), "en", 30),
     ("in-moneycontrol", "Moneycontrol — Markets", "https://www.moneycontrol.com/rss/marketreports.xml", "IN", "", ("business", "markets"), "en", 30),
     ("in-firstpost", "Firstpost", "https://www.firstpost.com/rss/india.xml", "IN", "", ("news",), "en", 30),
@@ -177,7 +174,6 @@ _FEEDS: tuple[tuple[str, str, str, str, str, tuple[str, ...], str, int], ...] = 
     ("in-thewire", "The Wire", "https://thewire.in/feed", "IN", "", ("news",), "en", 30),
     ("in-news18", "News18 — India", "https://www.news18.com/commonfeeds/v1/eng/rss/india.xml", "IN", "", ("news",), "en", 30),
     ("in-cricbuzz", "Cricbuzz — Cricket", "https://www.cricbuzz.com/rss/cb-top", "IN", "", ("sport", "cricket"), "en", 30),
-    ("in-espncricinfo", "ESPNcricinfo", "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", "IN", "", ("sport", "cricket"), "en", 30),
     # ---- India — Hindi --------------------------------------------------------------------------------------------
     ("in-hi-aajtak", "Aaj Tak", "https://www.aajtak.in/feeds/india-news.xml", "IN", "", ("news",), "hi", 30),
     ("in-hi-abp", "ABP News Hindi", "https://www.abplive.com/news/india/feed", "IN", "", ("news",), "hi", 30),
@@ -204,7 +200,6 @@ _FEEDS: tuple[tuple[str, str, str, str, str, tuple[str, ...], str, int], ...] = 
     ("us-washpost", "Washington Post — National", "https://feeds.washingtonpost.com/rss/national", "US", "", ("news",), "en", 30),
     # ---- More UK --------------------------------------------------------------------------------------------------
     ("gb-telegraph", "The Telegraph", "https://www.telegraph.co.uk/rss.xml", "GB", "", ("news",), "en", 45),
-    ("gb-bbc-tech", "BBC — UK Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", "GB", "", ("technology",), "en", 60),
     # ---- Japan / Asia-Pacific -------------------------------------------------------------------------------------
     ("jp-kyodo", "Kyodo News", "https://english.kyodonews.net/rss/all.xml", "JP", "", ("news",), "en", 45),
     ("kr-koreaherald", "The Korea Herald", "https://www.koreaherald.com/common/rss_xml.php?ct=102", "KR", "", ("news",), "en", 45),

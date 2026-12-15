@@ -25,6 +25,7 @@ PREFERRED_MALE = ("George", "Ravi", "David", "Mark", "James", "Guy", "Ryan",
                   "Daniel", "Alex", "Oliver", "Arthur", "Aaron", "Tom", "Fred")
 
 _chime_lock = threading.Lock()
+_speak_lock = threading.Lock()
 _chime: bytes | None = None
 _voices_cache: list[dict[str, str]] | None = None
 
@@ -143,9 +144,18 @@ def _say(text: str, voice_name: str) -> None:
             speech._output_lock.release()
         return
 
-    # Render SAPI speech to an in-memory WAV, then play it through the unified
-    # speech.play() path.  This avoids a COM threading conflict between winsound
-    # and SAPI in the same process, and also gives the Windows voice barge-in.
+    if not _speak_lock.acquire(blocking=False):
+        return
+    try:
+        _say_win(text, voice_name)
+    finally:
+        _speak_lock.release()
+
+
+def _say_win(text: str, voice_name: str) -> None:
+    """Render SAPI speech to WAV and play through the unified gate."""
+    from . import speech
+
     try:
         import pythoncom
         import win32com.client
@@ -163,14 +173,49 @@ def _say(text: str, voice_name: str) -> None:
                         voice.Voice = token
                         break
             voice.Speak(text)
-            wav_data = _stream_to_wav(bytes(stream.GetData()), 22050)
+            raw = stream.GetData()
+            pcm = bytes(raw) if raw is not None else b""
+            if not pcm:
+                log.debug("SAPI rendered empty audio, falling back to direct output")
+                raise RuntimeError("empty SpMemoryStream")
+            wav_data = _stream_to_wav(pcm, 22050)
         finally:
             pythoncom.CoUninitialize()
     except Exception:
-        log.debug("spoken reply failed", exc_info=True)
+        log.debug("SpMemoryStream path failed, falling back to direct SAPI", exc_info=True)
+        _say_win_direct(text, voice_name)
         return
 
     speech.play(wav_data)
+
+
+def _say_win_direct(text: str, voice_name: str) -> None:
+    """Fallback: speak directly through SAPI to the default audio output."""
+    from . import speech
+
+    speech.stop()
+    if not speech._output_lock.acquire(timeout=5.0):
+        return
+    try:
+        import pythoncom
+        import win32com.client
+
+        pythoncom.CoInitialize()
+        try:
+            voice = win32com.client.Dispatch("SAPI.SpVoice")
+            wanted = voice_name or default_voice()
+            if wanted:
+                for token in _tokens():
+                    if str(token.GetDescription()) == wanted:
+                        voice.Voice = token
+                        break
+            voice.Speak(text)
+        finally:
+            pythoncom.CoUninitialize()
+    except Exception:
+        log.debug("direct SAPI fallback also failed", exc_info=True)
+    finally:
+        speech._output_lock.release()
 
 
 def _ring() -> None:

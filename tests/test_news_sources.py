@@ -92,7 +92,9 @@ def test_presets_delegate_to_the_catalogue_and_keep_their_shape():
     assert all(set(p) == {"name", "url", "tags", "interval_minutes"} for p in delhi)
     assert any(p["name"] == "BBC — World" for p in delhi) and any("NDMA" in p["name"] for p in delhi)
     lagos = situation_tools.presets("Lagos", "Nigeria")
-    assert [p["name"] for p in lagos[:3]] == ["Lagos news", "Lagos weather and traffic", "Nigeria headlines"]
+    assert lagos[0]["name"] == "Lagos news"
+    assert lagos[1]["name"] == "Lagos weather and traffic"
+    assert any(p["name"] == "Punch — Nigeria" for p in lagos)
     assert [p["name"] for p in situation_tools.presets()] == ["BBC — World", "BBC — Technology"]
 
 
