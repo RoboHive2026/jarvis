@@ -431,6 +431,7 @@ on run argv
     end try
     if doClear is "1" then
       keystroke "a" using {command down}
+      delay 0.15
       key code 51
     end if
     if usePaste is "1" then
