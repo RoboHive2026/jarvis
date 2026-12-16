@@ -131,6 +131,8 @@ async def test_the_tools_themselves_work_end_to_end(textedit):
     assert any(w["process"] == "TextEdit" for w in rows)
     focus = REGISTRY["window_focus"]
     assert "focused" in await focus.handler(focus.args_model(title_contains="TextEdit"))
+    subprocess.run(["/usr/bin/osascript", "-e", 'tell application "TextEdit" to set text of document 1 to ""'],
+                   check=False, timeout=10)
     time.sleep(0.5)
     snapshot = await REGISTRY["ui_snapshot"].handler(REGISTRY["ui_snapshot"].args_model())
     ref = next(e["ref"] for e in snapshot["elements"] if e["type"] == "edit")
