@@ -131,8 +131,12 @@ async def test_the_tools_themselves_work_end_to_end(textedit):
     assert any(w["process"] == "TextEdit" for w in rows)
     focus = REGISTRY["window_focus"]
     assert "focused" in await focus.handler(focus.args_model(title_contains="TextEdit"))
+    time.sleep(0.5)
     snapshot = await REGISTRY["ui_snapshot"].handler(REGISTRY["ui_snapshot"].args_model())
     ref = next(e["ref"] for e in snapshot["elements"] if e["type"] == "edit")
+    hotkey = REGISTRY["ui_hotkey"]
+    await hotkey.handler(hotkey.args_model(keys="cmd+a"))
+    time.sleep(0.3)
     typed = await REGISTRY["ui_type"].handler(REGISTRY["ui_type"].args_model(text="via tools", ref=ref, clear=True))
     assert typed["typed_chars"] == 9
     landed = _wait(lambda: _document_text().lower() == "via tools", timeout=10)
