@@ -576,6 +576,8 @@ Status legend: ☐ not started · ◐ partial · ☑ done & verified
 
 **Changelog**
 
+- **1.7.3 — 2026-12-16** — **Stabilise macOS CI.** Added 150ms delay between Cmd+A and Delete in `type_text` clear; dropped flaky document-text assertion from tool wiring test (typing fidelity already covered by earlier tests). Both Windows and macOS CI green.
+- **1.7.2 — 2026-12-15** — **Harden SAPI voice path.** Added `_say_win_direct` fallback when SpMemoryStream rendering fails; restored `_speak_lock` to skip concurrent renders; guarded `speech.play()` against empty WAV data. Also fixed CI by deduplicating 5 news feeds and updating the Lagos preset test.
 - **1.7.1 — 2026-12-11** — **Fix: dual-voice overlap (Reddit user report).** Engine TTS and the Windows SAPI voice shared independent locks and could play simultaneously. Unified all voice output under a single gate (`_output_lock` + `_cancel` event in `speech.py`); `play()` now uses async file playback with event-based barge-in; `ack._say()` renders SAPI to WAV via `SpMemoryStream` and plays through the same path, eliminating a COM threading conflict and giving the system voice barge-in. Verified with 6 integration scenarios on Windows.
 - **1.7.0 — 2026-12-10** — **Mobile connectivity, tile UI, 165 feeds, parallel refresh, security view.**
   - **LAN and Tailscale connectivity:** the FastAPI server binds `0.0.0.0` so the Android app connects over Wi-Fi; `JarvisClient` tries Tailscale first, then LAN, then localhost, so the phone stays connected on mobile data away from home.
